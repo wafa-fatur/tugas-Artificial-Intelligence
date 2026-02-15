@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas Artificial Intelligence</title>
+  <p>wafa x-ppl-1</p>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  height: 100vh;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== WELCOME PAGE ===== */
+#welcomePage {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 2;
+}
+
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 60s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.moon {
+  position: absolute;
+  top: 60px;
+  right: 100px;
+  width: 120px;
+  height: 120px;
+  background: #f5f3ce;
+  border-radius: 50%;
+  box-shadow: -25px 0 0 0 #2c5364;
+  pointer-events: none;
+  z-index: 1;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.startBtn {
+  background: gold;
+  color: #0f2027;
+}
+
+.startBtn:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+/* ===== TRACKER PAGE ===== */
+#trackerPage {
+  display: none;
+  padding: 20px;
+  text-align: center;
+}
+
+.full {
+  background: #4CAF50;
+  color: white;
+}
+
+.batal {
+  background: #e53935;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 10px;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.day {
+  background: white;
+  color: #333;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+@keyframes moveStars {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== WELCOME PAGE ===== -->
+<div id="welcomePage">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <h1>🌙 Ramadhan Kareem</h1>
+  <p>Selamat Menunaikan Ibadah Puasa</p>
+  <button class="startBtn" onclick="mulai()">Mulai</button>
+</div>
+
+<!-- ===== TRACKER PAGE ===== -->
+<div id="trackerPage">
+  <h1>🌙 Tracker Puasa 30 Hari</h1>
+  <p>Hari ke- <b><span id="hariSekarang">1</span></b></p>
+
+  <div>
+    ✔️ Total Full: <span id="totalFull">0</span> |
+    ❌ Total Batal: <span id="totalBatal">0</span>
+  </div>
+
+  <button class="full" onclick="isiPuasa(true)">Puasa Full ✔️</button>
+  <button class="batal" onclick="isiPuasa(false)">Batal ❌</button>
+
+  <div class="grid" id="tabelPuasa"></div>
+
+  <p>Semangat sampai tamat Ramadhan ✨</p>
+</div>
+
+<script>
+function mulai() {
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("trackerPage").style.display = "block";
+}
+
+let hari = 1;
+const totalHari = 30;
+let dataPuasa = [];
+
+function render() {
+  const tabel = document.getElementById("tabelPuasa");
+  tabel.innerHTML = "";
+
+  let totalFull = 0;
+  let totalBatal = 0;
+
+  for (let i = 0; i < totalHari; i++) {
+    let div = document.createElement("div");
+    div.className = "day";
+    let status = dataPuasa[i] || "-";
+    div.innerHTML = "H" + (i+1) + "<br>" + status;
+    tabel.appendChild(div);
+
+    if (status === "✔️") totalFull++;
+    if (status === "❌") totalBatal++;
+  }
+
+  document.getElementById("totalFull").innerText = totalFull;
+  document.getElementById("totalBatal").innerText = totalBatal;
+}
+
+function isiPuasa(full) {
+  if (hari > totalHari) {
+    alert("Puasa sudah tamat 🎉");
+    return;
+  }
+
+  dataPuasa[hari-1] = full ? "✔️" : "❌";
+  hari++;
+  document.getElementById("hariSekarang").innerText = hari;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
